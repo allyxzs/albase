@@ -144,7 +144,7 @@ function renderFields(item=null) {
 }
 
 async function fetchRecord(kind,id) { return request(`/${kind==='user'?'users':'products'}/${id}`); }
-async function editRecord(id,kind=state.page) { try {const item=await fetchRecord(kind,id);openRecord(kind,item);}catch(e){toast(e.message,'error');} }
+async function editRecord(id,kind=state.page) { try {const collection=kind==='user'?'users':kind==='product'?'products':kind;const item=await fetchRecord(collection,id);openRecord(collection,item);}catch(e){toast(e.message,'error');} }
 async function submitRecord(event) {
   event.preventDefault(); els.dialogError.textContent='';
   const form=new FormData(els.form); const body=Object.fromEntries(form.entries()); let kind=state.selectedKind;
