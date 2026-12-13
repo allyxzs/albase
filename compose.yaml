@@ -1,0 +1,11 @@
+services:
+  albase:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - albase-data:/data
+    restart: unless-stopped
+
+volumes:
+  albase-data:
